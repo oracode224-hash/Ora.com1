@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع محسّن الأداء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --secondary: #00b4db;
+            --accent: #ff8a00;
+            --dark: #0a1929;
+            --darker: #051221;
+            --light: #f0f7ff;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-accent: linear-gradient(135deg, var(--accent), #ff2070);
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --success: #00cc88;
+            --warning: #ffcc00;
+            --danger: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(5, 18, 33, 0.97), rgba(5, 18, 33, 0.97)), 
+                        url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') fixed;
+            background-size: cover;
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* تحسينات الأداء - تقليل العناصر المتحركة */
+        .optimized-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            filter: blur(25px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 250px;
+            height: 250px;
+            background: var(--primary);
+            top: 20%;
+            left: 10%;
+            animation-duration: 25s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 180px;
+            height: 180px;
+            background: var(--secondary);
+            top: 60%;
+            right: 15%;
+            animation-duration: 20s;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.05); }
+            66% { transform: translate(-20px, 30px) scale(0.95); }
+        }
+
+        /* تحسين الباركود في الخلفية */
+        .barcode-container {
+            position: fixed;
+            top: 0;
+            right: 15%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+
+        .barcode-line {
+            width: 35px;
+            background: linear-gradient(to bottom, transparent, var(--secondary), transparent);
+            border-radius: 3px;
+        }
+
+        .barcode-line:nth-child(odd) {
+            height: 100px;
+        }
+
+        .barcode-line:nth-child(even) {
+            height: 60px;
+        }
+
+        .barcode-line:nth-child(3n) {
+            height: 140px;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+        }
+
+        /* تحسين شريط التنقل */
+        .navbar {
+            background: rgba(10, 25, 41, 0.92);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+            background: rgba(0, 180, 219, 0.1);
+        }
+
+        /* تحسين البطاقات */
+        .section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: rgba(0, 180, 219, 0.1);
+            color: var(--secondary);
+            font-size: 28px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            background: var(--gradient);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .card p {
+            color: #a0b3c6;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* تحسين الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            gap: 8px;
+        }
+
+        .primary-btn {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        /* تحسينات للشريط الجانبي */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 4px;
+        }
+
+        /* تنسيقات خاصة للواتساب */
+        .whatsapp-link {
+            background-color: #25D366;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(18, 140, 126, 0.3);
+        }
+
+        /* قسم الهيرو */
+        .hero {
+            padding: 120px 5% 80px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0b3c6;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* قائمة الهاتف المحمول (هامبرجر) */
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--light);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: rgba(10, 25, 41, 0.98);
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 15px;
+        }
+
+        .mobile-nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            display: block;
+            padding: 12px 0;
+            transition: color 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* تحسينات للأجهزة المحمولة */
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+            
+            .navbar {
+                padding: 10px 5%;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 100px 5% 60px;
+            }
+            
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 60px 5%;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            /* تقليل العناصر في الخلفية للجوال */
+            .floating-element:nth-child(2) {
+                display: none;
+            }
+            
+            .barcode-container {
+                right: 5%;
+                gap: 5px;
+            }
+            
+            .barcode-line {
+                width: 25px;
+            }
+            
+            .barcode-line:nth-child(3n+5) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+        }
+
+        /* تحسينات أداء إضافية */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- العناصر الخلفية المحسنة -->
+    <div class="optimized-bg">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    <div class="barcode-container">
+        <div class="barcode-line"></div>
+        <div class="barcode-line"></div>
+        <div class="barcode-line"></div>
+        <div class="barcode-line"></div>
+        <div class="barcode-line"></div>
+        <div class="barcode-line"></div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo-text">
+            <h1>موقعنا</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link">الرئيسية</a></li>
+            <li><a href="#" class="nav-link">الخدمات</a></li>
+            <li><a href="#" class="nav-link">المشاريع</a></li>
+            <li><a href="#" class="nav-link">من نحن</a></li>
+            <li><a href="#" class="nav-link">اتصل بنا</a></li>
+        </ul>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <h2>نقدم لكم أفضل الحلول التقنية</h2>
+        <p>نساعدكم في تحويل أفكاركم إلى واقع ملموس باستخدام أحدث التقنيات وأفضل الممارسات في مجال التطوير والتصميم.</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn primary-btn">ابدأ الآن</a>
+            <a href="#" class="btn secondary-btn">اعرف المزيد</a>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="section">
+        <div class="section-title">
+            <h2>خدماتنا</h2>
+        </div>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>تطوير الويب</h3>
+                <p>نقوم بتصميم وتطوير مواقع ويب متجاوبة وسريعة باستخدام أحدث التقنيات.</p>
+                <a href="#" class="card-link">اعرف المزيد</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📱</div>
+                <h3>تطبيقات الجوال</h3>
+                <p>نصمم ونطور تطبيقات جوال مبتكرة وسهلة الاستخدام لكل من iOS و Android.</p>
+                <a href="#" class="card-link">اعرف المزيد</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛒</div>
+                <h3>التجارة الإلكترونية</h3>
+                <p>نساعدك في إنشاء متجر إلكتروني متكامل لزيادة مبيعاتك وتوسيع نشاطك.</p>
+                <a href="#" class="card-link">اعرف المزيد</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قائمة الجوال -->
+    <div class="mobile-menu">
+        <button class="mobile-menu-close">✕</button>
+        <ul class="mobile-nav-links">
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#">الخدمات</a></li>
+            <li><a href="#">المشاريع</a></li>
+            <li><a href="#">من نحن</a></li>
+            <li><a href="#">اتصل بنا</a></li>
+        </ul>
+    </div>
+    <div class="overlay"></div>
+
+    <script>
+        // JavaScript للتحكم في قائمة الجوال
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenuClose = document.querySelector('.mobile-menu-close');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.overlay');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            function closeMenu() {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            mobileMenuClose.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu);
+        });
+    </script>
+</body>
+</html>
